@@ -28,6 +28,19 @@
   <h1>Posts</h1>
   
   
+    <h2><a href="/posts/immich/">Immich</a></h2>
+    <h2 id="how-to-fix-an-immich-checksum-mismatch-error">How to fix an Immich checksum mismatch error</h2>
+<p>This error can happen if you update a file&rsquo;s metadata after the initial upload.
+For example, you might change the capture date with <code>exiftool</code>:</p>
+<pre><code class="language-sh">exiftool -overwrite_original \
+  -DateTimeOriginal=&quot;2027-01-01 08:00:00&quot; \
+  -CreateDate=&quot;2027-01-01 08:00:00&quot; \
+  -ModifyDate=&quot;2027-01-01 08:00:00&quot; \
+  filename.jpg
+</code></pre>
+<p>After that, the file&rsquo;s checksum will no longer match the one stored in Immich,
+and the asset will be flagged on the admin page.</p>
+  
     <h2><a href="/posts/zig-term/">Zig Term</a></h2>
     <p>I would like to introduce you to <a href="https://github.com/hmleal/zig-term"><strong>zig-term</strong></a>
 a small, cross-platform terminal library for <strong>Zig</strong>, inspired by Go&rsquo;s <code>x/term</code>.

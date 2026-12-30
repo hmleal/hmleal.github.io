@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Immich | Henrique Leal</title>
+
+      <link rel="stylesheet" href="/css/main.min.a5ea0462fceed0fd2faccedd796c1314d12388527904f15f4db66c85e8ca8d2f.css" integrity="sha256-peoEYvzu0P0vrM7deWwTFNEjiFJ5BPFfTbZshejKjS8=" crossorigin="anonymous">
+      <link rel="stylesheet" href="/css/prism.min.50899ea3813fdb1fbb79fa93f0b6965745767b863f9994fb0958d58ebd9ad3f2.css" integrity="sha256-UImeo4E/2x&#43;7efqT8LaWV0V2e4Y/mZT7CVjVjr2a0/I=" crossorigin="anonymous">
+
+
+      <script src="/js/main.23cd0c7d837263b9eaeb96ee2d9ccfa2969daa3fa00fa1c1fe8701a9b87251a1.js" integrity="sha256-I80MfYNyY7nq65buLZzPopadqj&#43;gD6HB/ocBqbhyUaE=" crossorigin="anonymous"></script>
+
+</head>
+<body>
+  <header>
+    
+
+
+
+<a href="/">Henrique Leal</a> - Immich (<time datetime="2026-12-30T12:46:00&#43;00:00">December 30, 2026</time>)
+
+  </header>
+  <main>
+  <h1>Immich</h1>
+
+  <h2 id="how-to-fix-an-immich-checksum-mismatch-error">How to fix an Immich checksum mismatch error</h2>
+<p>This error can happen if you update a file&rsquo;s metadata after the initial upload.
+For example, you might change the capture date with <code>exiftool</code>:</p>
+<pre><code class="language-sh">exiftool -overwrite_original \
+  -DateTimeOriginal=&quot;2027-01-01 08:00:00&quot; \
+  -CreateDate=&quot;2027-01-01 08:00:00&quot; \
+  -ModifyDate=&quot;2027-01-01 08:00:00&quot; \
+  filename.jpg
+</code></pre>
+<p>After that, the file&rsquo;s checksum will no longer match the one stored in Immich,
+and the asset will be flagged on the admin page.</p>
+<h2 id="how-to-fix-it">How to fix it</h2>
+<ol>
+<li>
+<p>Calculate the new SHA-1 checksum:</p>
+<pre><code class="language-sh">sha1sum filename.jpg
+</code></pre>
+</li>
+<li>
+<p>Find the asset ID in the database:</p>
+<pre><code class="language-sql">SELECT id, &quot;originalPath&quot;, encode(checksum, 'hex') AS db_sha1
+FROM asset
+WHERE &quot;originalFileName&quot; = 'filename.jpg';
+</code></pre>
+</li>
+<li>
+<p>Update the record with the new checksum from step 1:</p>
+<pre><code class="language-sql">UPDATE asset
+SET checksum = decode('886109414c64894e67f5b33233c99c507a351cf7', 'hex')
+WHERE &quot;originalFileName&quot; = 'filename.jpg';
+</code></pre>
+</li>
+</ol>
+
+</main>
+  <footer><p>Thanks for reading my blog.</p>
+</footer>
+        <script src="/js/prism.min.6c23491a9766643b2aeab64b0726118472b8a998806e4c97eb0d91914e7d8d18.js" integrity="sha256-bCNJGpdmZDsq6rZLByYRhHK4qZiAbkyX6w2RkU59jRg=" crossorigin="anonymous"></script>
+</body>
+</html>

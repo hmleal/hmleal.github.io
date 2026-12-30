@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Tue, 27 Oct 2026 20:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Wed, 30 Dec 2026 12:46:00 +0000</lastBuildDate>
 		
 			<atom:link href="http://hmleal.github.io/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Immich</title>
+				<link>http://hmleal.github.io/posts/immich/</link>
+				<pubDate>Wed, 30 Dec 2026 12:46:00 +0000</pubDate>
+				<guid>http://hmleal.github.io/posts/immich/</guid>
+				<description>&lt;h2 id=&#34;how-to-fix-an-immich-checksum-mismatch-error&#34;&gt;How to fix an Immich checksum mismatch error&lt;/h2&gt;&#xA;&lt;p&gt;This error can happen if you update a file&amp;rsquo;s metadata after the initial upload.&#xA;For example, you might change the capture date with &lt;code&gt;exiftool&lt;/code&gt;:&lt;/p&gt;&#xA;&lt;pre&gt;&lt;code class=&#34;language-sh&#34;&gt;exiftool -overwrite_original \&#xA;  -DateTimeOriginal=&amp;quot;2027-01-01 08:00:00&amp;quot; \&#xA;  -CreateDate=&amp;quot;2027-01-01 08:00:00&amp;quot; \&#xA;  -ModifyDate=&amp;quot;2027-01-01 08:00:00&amp;quot; \&#xA;  filename.jpg&#xA;&lt;/code&gt;&lt;/pre&gt;&#xA;&lt;p&gt;After that, the file&amp;rsquo;s checksum will no longer match the one stored in Immich,&#xA;and the asset will be flagged on the admin page.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>Zig Term</title>
 				<link>http://hmleal.github.io/posts/zig-term/</link>
